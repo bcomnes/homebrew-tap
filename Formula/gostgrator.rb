@@ -1,8 +1,8 @@
 class Gostgrator < Formula
   desc "Run PostgreSQL and SQLite database migrations"
   homepage "https://github.com/bcomnes/gostgrator"
-  url "https://github.com/bcomnes/gostgrator/archive/refs/tags/v2.0.3.tar.gz?download=1"
-  sha256 "83e701c060f917261a646f194060491fb4caebb4d89ac7698bcc794d6954a65b"
+  url "https://github.com/bcomnes/gostgrator/archive/refs/tags/v2.0.4.tar.gz?download=1"
+  sha256 "41bf56fb45c1e64f3cbac4d5c20d9238a4064161d0d86887c489ddd9282eb31c"
   license "MIT"
   head "https://github.com/bcomnes/gostgrator.git", branch: "master"
 
