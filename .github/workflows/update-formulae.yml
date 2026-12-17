@@ -66,7 +66,8 @@ jobs:
           if git ls-remote --exit-code --heads origin "${BRANCH}" >/dev/null 2>&1
           then
             git fetch origin "${BRANCH}:refs/remotes/origin/${BRANCH}"
-            if git show "origin/${BRANCH}:Formula/${FORMULA}.rb" | grep -Fq "${TAG}"
+            FORMULA_CONTENT=$(git show "origin/${BRANCH}:Formula/${FORMULA}.rb")
+            if grep -Fq -- "${TAG}" <<< "${FORMULA_CONTENT}"
             then
               echo "update=false" >> "${GITHUB_OUTPUT}"
               echo "The existing ${FORMULA} update branch already targets ${TAG}."
