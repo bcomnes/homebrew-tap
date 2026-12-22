@@ -2,6 +2,7 @@ class Imgbuild < Formula
   desc "Customize flashable Linux disk images on macOS and Linux"
   homepage "https://github.com/bcomnes/imgbuild"
   license "MIT"
+  revision 1
 
   head do
     url "https://github.com/bcomnes/imgbuild.git", branch: "master"
@@ -41,13 +42,22 @@ class Imgbuild < Formula
       bin.install "imgbuild"
     end
 
-    return unless OS.mac?
+    if OS.mac?
+      system "/usr/bin/codesign", "--entitlements", "entitlements.plist",
+             "--force", "-s", "-", bin/"imgbuild"
+    end
 
-    system "/usr/bin/codesign", "--entitlements", "entitlements.plist",
-           "--force", "-s", "-", bin/"imgbuild"
+    generate_completions_from_executable(bin/"imgbuild", "completion", shells: [:bash])
+
+    # The CLI emits a sourceable script; an autoload file must also run the handler on the first Tab.
+    zsh_script = Utils.safe_popen_read(bin/"imgbuild", "completion", "zsh")
+    zsh_completion.mkpath
+    (zsh_completion/"_imgbuild").write("#compdef imgbuild\n#{zsh_script}\n_imgbuild \"$@\"\n")
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/imgbuild version")
+    assert_path_exists bash_completion/"imgbuild"
+    assert_path_exists zsh_completion/"_imgbuild"
   end
 end
