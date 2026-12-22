@@ -1,8 +1,8 @@
 class Imgbuild < Formula
   desc "Customize flashable Linux disk images on macOS and Linux"
   homepage "https://github.com/bcomnes/imgbuild"
-  url "https://github.com/bcomnes/imgbuild/archive/refs/tags/v0.0.1.tar.gz"
-  sha256 "71aa59aa0161a9d9a8c450598c9483f2c8561beb33ffdd5b1b541e1f44975d00"
+  url "https://github.com/bcomnes/imgbuild/archive/refs/tags/v0.2.0.tar.gz"
+  sha256 "fe9308b0923883a3f246b688d53e3c17b882f9a08179cfa91b0bdd3eec2b3079"
   license "MIT"
   head "https://github.com/bcomnes/imgbuild.git", branch: "master"
 
