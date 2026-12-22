@@ -2,7 +2,6 @@ class Imgbuild < Formula
   desc "Customize flashable Linux disk images on macOS and Linux"
   homepage "https://github.com/bcomnes/imgbuild"
   license "MIT"
-  revision 1
 
   head do
     url "https://github.com/bcomnes/imgbuild.git", branch: "master"
@@ -11,25 +10,25 @@ class Imgbuild < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.3.0/imgbuild_0.3.0_darwin_arm64.tar.gz"
-      sha256 "0c19730a9a5a915cdaef3fb664af9db0e49c21f7736d4973e57a8bc194f596bd"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.4.2/imgbuild_0.4.2_darwin_arm64.tar.gz"
+      sha256 "7c2cf9a97c895505f23fe290bb99054e88d980f4ffe3a5ea0757eda567c9a716"
     end
 
     on_intel do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.3.0/imgbuild_0.3.0_darwin_amd64.tar.gz"
-      sha256 "58fa9764fe47463cec386ffaf5b16fd8e4555d9d42c18508eee7c992556c82da"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.4.2/imgbuild_0.4.2_darwin_amd64.tar.gz"
+      sha256 "b99f5a4aa1de8fa7bccb887242c347cd3f8450297abed04e9300a0f8f0fd6a5e"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.3.0/imgbuild_0.3.0_linux_arm64.tar.gz"
-      sha256 "b8b7dea41d00122b7562f71397e25e526a97426f17b62d9ef9636373493c326b"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.4.2/imgbuild_0.4.2_linux_arm64.tar.gz"
+      sha256 "c752e6b9b7010d7d8dec94493a994f3d960f21251d5303f6d772787d0cad3375"
     end
 
     on_intel do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.3.0/imgbuild_0.3.0_linux_amd64.tar.gz"
-      sha256 "c5f6033e622959313bf90e2815f6fe6b94e1796f358cf32fa44a40c0926b578e"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.4.2/imgbuild_0.4.2_linux_amd64.tar.gz"
+      sha256 "b08ee3222a9e69c434de0a34af60c30497d49809040dda147e5ac96924a2d9e1"
     end
   end
 
@@ -42,22 +41,13 @@ class Imgbuild < Formula
       bin.install "imgbuild"
     end
 
-    if OS.mac?
-      system "/usr/bin/codesign", "--entitlements", "entitlements.plist",
-             "--force", "-s", "-", bin/"imgbuild"
-    end
+    return unless OS.mac?
 
-    generate_completions_from_executable(bin/"imgbuild", "completion", shells: [:bash])
-
-    # The CLI emits a sourceable script; an autoload file must also run the handler on the first Tab.
-    zsh_script = Utils.safe_popen_read(bin/"imgbuild", "completion", "zsh")
-    zsh_completion.mkpath
-    (zsh_completion/"_imgbuild").write("#compdef imgbuild\n#{zsh_script}\n_imgbuild \"$@\"\n")
+    system "/usr/bin/codesign", "--entitlements", "entitlements.plist",
+           "--force", "-s", "-", bin/"imgbuild"
   end
 
   test do
     assert_match version.to_s, shell_output("#{bin}/imgbuild version")
-    assert_path_exists bash_completion/"imgbuild"
-    assert_path_exists zsh_completion/"_imgbuild"
   end
 end
