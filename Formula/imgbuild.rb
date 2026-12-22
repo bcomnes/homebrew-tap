@@ -1,7 +1,6 @@
 class Imgbuild < Formula
   desc "Customize flashable Linux disk images on macOS and Linux"
   homepage "https://github.com/bcomnes/imgbuild"
-  version "0.2.1"
   license "MIT"
 
   head do

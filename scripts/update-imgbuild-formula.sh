@@ -14,34 +14,42 @@ set -euo pipefail
 : "${VERSION:?VERSION is required}"
 
 tmpdir="$(mktemp -d)"
-trap 'rm -rf "$tmpdir"' EXIT
+trap 'rm -rf "${tmpdir}"' EXIT
 
-gh release download "$TAG" \
+gh release download "${TAG}" \
   --repo bcomnes/imgbuild \
   --pattern SHA256SUMS.txt \
-  --dir "$tmpdir"
+  --dir "${tmpdir}"
 
-checksum_for() {
-  local archive="imgbuild_${VERSION}_${1}.tar.gz"
+read_checksum()
+{
+  local out_var="${1}"
+  local target="${2}"
+  local archive="imgbuild_${VERSION}_${target}.tar.gz"
   local sum
-  sum="$(awk -v target="$archive" '$2 == target { print $1 }' "${tmpdir}/SHA256SUMS.txt")"
-  if [[ ! "$sum" =~ ^[0-9a-f]{64}$ ]]; then
+  sum="$(awk -v target="${archive}" '$2 == target { print $1 }' "${tmpdir}/SHA256SUMS.txt")"
+  if [[ ! "${sum}" =~ ^[0-9a-f]{64}$ ]]
+  then
     echo "error: failed to find valid sha256 for ${archive} in ${TAG} SHA256SUMS.txt" >&2
     exit 1
   fi
-  printf '%s' "$sum"
+  printf -v "${out_var}" '%s' "${sum}"
 }
 
-darwin_arm64_sha="$(checksum_for darwin_arm64)"
-darwin_amd64_sha="$(checksum_for darwin_amd64)"
-linux_arm64_sha="$(checksum_for linux_arm64)"
-linux_amd64_sha="$(checksum_for linux_amd64)"
+darwin_arm64_sha=""
+darwin_amd64_sha=""
+linux_arm64_sha=""
+linux_amd64_sha=""
 
-cat > Formula/imgbuild.rb <<EOF
+read_checksum darwin_arm64_sha darwin_arm64
+read_checksum darwin_amd64_sha darwin_amd64
+read_checksum linux_arm64_sha linux_arm64
+read_checksum linux_amd64_sha linux_amd64
+
+cat >Formula/imgbuild.rb <<EOF
 class Imgbuild < Formula
   desc "Customize flashable Linux disk images on macOS and Linux"
   homepage "https://github.com/bcomnes/imgbuild"
-  version "${VERSION}"
   license "MIT"
 
   head do
