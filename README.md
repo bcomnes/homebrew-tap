@@ -71,14 +71,14 @@ The workflow explicitly dispatches `brew test-bot` for the updated branch becaus
 The repository must allow GitHub Actions to create pull requests under **Settings → Actions → General → Workflow permissions**.
 No personal access token is required.
 
-To update locally without a GitHub Actions runner, install Homebrew, `gh`, and `jq`, and authenticate with `gh auth login`. From this checkout, run:
+To update locally without a GitHub Actions runner, make sure `gh`, `curl`, and `shasum` are available and authenticate with `gh auth login`. From this checkout, run:
 
 ```console
 ./scripts/update-formulae.sh              # update all formulae
 ./scripts/update-formulae.sh imgbuild     # update one formula
 ```
 
-The script fetches the latest GitHub releases and writes formula changes locally; it does not commit, push, or create a pull request. Check for uncommitted changes first: the `imgbuild` script rewrites its formula. For the other formulae, this checkout must be Homebrew's installed `bcomnes/tap` checkout (check with `brew --repository bcomnes/tap`).
+The script fetches the latest GitHub releases and updates formula files in this checkout. It does not touch Homebrew's installed tap, commit, push, or create a pull request. Check for uncommitted changes first: the `imgbuild` updater rewrites its formula.
 
 Review the changes with `git diff`, then validate the updated formula, for example:
 

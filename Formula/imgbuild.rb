@@ -10,25 +10,25 @@ class Imgbuild < Formula
 
   on_macos do
     on_arm do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.1/imgbuild_0.2.1_darwin_arm64.tar.gz"
-      sha256 "b1e5fca45a9cdb258b0f5f43ba39da355118e07e2a3623e362bb290a0a37faa3"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.2/imgbuild_0.2.2_darwin_arm64.tar.gz"
+      sha256 "94f6a2267a75cf744df62874c4599b9d1968523916214223746666e0a466559d"
     end
 
     on_intel do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.1/imgbuild_0.2.1_darwin_amd64.tar.gz"
-      sha256 "d730476ee303e056cbc6c71f68a05d6b8f1d585ff99c96aa7c99c7b7257676cd"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.2/imgbuild_0.2.2_darwin_amd64.tar.gz"
+      sha256 "25388d1b4f5419c0605bfaea30aedc4cda4ee39d73dd181713859aaa19290949"
     end
   end
 
   on_linux do
     on_arm do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.1/imgbuild_0.2.1_linux_arm64.tar.gz"
-      sha256 "180c9d414def948c1c02be608dcb3ec58481cab417e79651337a25eccb6b5301"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.2/imgbuild_0.2.2_linux_arm64.tar.gz"
+      sha256 "902d0ae1bcbafc93f7a08fbf496d7716302d68fcff2f96102eced643ab58bdaa"
     end
 
     on_intel do
-      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.1/imgbuild_0.2.1_linux_amd64.tar.gz"
-      sha256 "77e1105fe5d3fb31f619bfa1f9a4c147c8e0d69b6c8dce0fb8539fbdc7a7219a"
+      url "https://github.com/bcomnes/imgbuild/releases/download/v0.2.2/imgbuild_0.2.2_linux_amd64.tar.gz"
+      sha256 "c2358c64f2009e43968cb12d34a187a0c0455816a8ac682d2a5560410c92a7f5"
     end
   end
 
