@@ -2,9 +2,7 @@
 
 Homebrew formulae for command-line tools maintained by [Bret Comnes](https://github.com/bcomnes).
 
-Formulae in this tap download immutable GitHub tag archives and build locally with Go.
-
-No precompiled release binaries, casks, vendored modules, or published bottles are required.
+Formulae in this tap either build locally from immutable GitHub tag archives with Go (`gogogo`, `gostgrator`, `goversion`) or install checksum-verified prebuilt release binaries (`imgbuild`, which bundles platform microVM and QEMU assets).
 
 ## Install
 
@@ -57,11 +55,9 @@ brew upgrade gogogo gostgrator goversion imgbuild
 
 ## How formulae are built
 
-Homebrew downloads a tagged source archive, verifies its SHA-256 checksum, installs Go as a build-only dependency, and runs `go build`.
+Most formulae download a tagged source archive, verify its SHA-256 checksum, install Go as a build-only dependency, and run `go build` (resolving modules through the normal Go module proxy and verifying `go.sum`).
 
-Go resolves module dependencies through the normal module proxy and verifies them using `go.sum`.
-
-The release version is injected into the binary with Go linker flags.
+`imgbuild` installs the prebuilt `-tags embedassets` release binary for your OS and architecture (`darwin`/`linux`, `arm64`/`amd64`), verifies its SHA-256 checksum, and applies the macOS `Virtualization.framework` entitlements automatically (with `--HEAD` still building from source).
 
 ## Maintaining the tap
 

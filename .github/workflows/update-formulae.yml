@@ -82,14 +82,21 @@ jobs:
         env:
           BRANCH: ${{ steps.check.outputs.branch }}
           FORMULA: ${{ matrix.formula }}
+          GH_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           HOMEBREW_GITHUB_API_TOKEN: ${{ secrets.GITHUB_TOKEN }}
+          TAG: ${{ steps.release.outputs.tag }}
           VERSION: ${{ steps.release.outputs.version }}
         run: |
           git switch -C "${BRANCH}" origin/master
-          brew bump-formula-pr \
-            --version="${VERSION}" \
-            --write-only \
-            "bcomnes/tap/${FORMULA}"
+          if [[ "${FORMULA}" == "imgbuild" ]]
+          then
+            ./scripts/update-imgbuild-formula.sh
+          else
+            brew bump-formula-pr \
+              --version="${VERSION}" \
+              --write-only \
+              "bcomnes/tap/${FORMULA}"
+          fi
 
       - name: Push update branch
         if: steps.check.outputs.update == 'true'
