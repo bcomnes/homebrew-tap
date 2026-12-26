@@ -1,8 +1,8 @@
 class Goversion < Formula
   desc "Manage semantic version bumps in Go projects"
   homepage "https://github.com/bcomnes/goversion"
-  url "https://github.com/bcomnes/goversion/archive/refs/tags/v2.8.0.tar.gz"
-  sha256 "d9a1cf10a72f126564a1de9217a66281ea9b40892bbfacd7fe0b56a732e95742"
+  url "https://github.com/bcomnes/goversion/archive/refs/tags/v2.9.0.tar.gz"
+  sha256 "8ed9330c4ff726a7452ef33ac97181407e095e46877d47f5c0b8f7a4672baab4"
   license "MIT"
   head "https://github.com/bcomnes/goversion.git", branch: "master"
 
